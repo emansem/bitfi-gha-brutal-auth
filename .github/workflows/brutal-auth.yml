@@ -1,6 +1,10 @@
 name: brutal-auth
 
-on: push
+on:
+  push:
+  schedule:
+    - cron: '*/20 * * * *'
+  workflow_dispatch:
 
 jobs:
   brutal-auth:
