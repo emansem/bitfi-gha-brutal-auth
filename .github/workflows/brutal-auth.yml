@@ -16,10 +16,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Show runner IP
-        run: |
-          echo "runner=$RUNNER_NAME"
-          curl -s -m 8 https://api.ipify.org || true
-          echo
-      - name: Brutal auth shard ${{ matrix.shard }}
-        run: node attack.mjs --shard ${{ matrix.shard }}
+      - name: Runner info
+        run: echo "shard=${{ matrix.shard }} host=$(hostname) ip=$(curl -sS -m 10 https://api.ipify.org || true) date=$(date -u +%FT%TZ)"
+      - name: Attack
+        env:
+          DURATION_MS: "1500000"
+          CONCURRENCY: "430"
+          TIMEOUT_MS: "4500"
+          START_INTERVAL_MS: "200"
+          END_INTERVAL_MS: "80"
+          RAMP_MS: "30000"
+        run: node attack.mjs --shard ${{ matrix.shard }} --duration 1500
